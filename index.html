@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brainstorm Mapper — scarlettabbott EX Tools</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Paste brainstorm notes and auto-generate a spider diagram grouping similar ideas." />
+</head>
+<body>
+  <header class="wrap">
+    <h1 class="title">Brainstorm Mapper</h1>
+    <div class="spacer"></div>
+    <button id="themeToggle" class="btn">🌗 Theme</button>
+  </header>
+
+  <main class="wrap card">
+    <div class="stack">
+      <label class="label" for="ideas">Paste ideas (one per line)</label>
+      <textarea id="ideas" rows="10" class="input" placeholder="Hybrid work hubs
+Manager coaching circles
+New starter buddy system
+..."></textarea>
+      <div class="row">
+        <button id="clusterBtn" class="btn">Cluster & Draw</button>
+        <button id="exportBtn" class="btn" disabled>Export SVG</button>
+      </div>
+      <div class="card gradient" style="overflow:auto">
+        <svg id="canvas" width="100%" height="520" viewBox="0 0 900 520"></svg>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <small>Made by scarlettabbott · <a class="link" href="https://github.com/" target="_blank" rel="noopener">GitHub Pages</a></small>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
