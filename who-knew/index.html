@@ -115,7 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .morn .light{background:radial-gradient(80% 70% at 20% 0,rgba(255,235,229,.6),transparent 70%)}
 .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .fx i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--felt),var(--c)}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--white);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:opacity .4s,transform .4s;pointer-events:none}
+.hint{z-index:5;width:max-content;max-width:calc(100% - 32px);font-size:13px;text-align:center;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--white);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transition:opacity .4s,transform .4s;pointer-events:none}
 .hint[hidden]{display:block;opacity:0;transform:translate(-50%,10px)}
 
 /* panel */
@@ -125,17 +125,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pot{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px}
 .pot strong{display:block;font:900 40px/1 var(--display);letter-spacing:-.04em}
 .tokens{display:flex;align-items:flex-end;gap:6px;height:56px}
-.tok{border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--sans);background:var(--felt),var(--c);box-shadow:0 3px 0 var(--d);position:relative}
-.tok::after{content:"";position:absolute;inset:3px;border:1px dashed var(--stitch-w);border-radius:50%}
-.tok.roll{animation:roll 1s var(--ease) forwards}
-.tok.gone{visibility:hidden}
+.tok{position:relative;border-radius:50%;background:var(--g1);box-shadow:inset 0 0 0 1.5px var(--g3)}
+.coin{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--sans);background:var(--felt),var(--c);box-shadow:0 3px 0 var(--d)}
+.coin::after{content:"";position:absolute;inset:3px;border:1px dashed var(--stitch-w);border-radius:50%}
+.coin.roll{animation:roll 1s var(--ease) forwards}
+.tok.miss .coin{visibility:hidden}
+.mk{position:absolute;inset:0;display:none;place-items:center}
+.mk svg{width:44%;height:44%}
+.tok.miss .mk{display:grid}
+.tok .star{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--yellow-s);border:1.5px solid var(--ink);display:none;place-items:center;z-index:2}
+.tok .star svg{width:13px;height:13px}
+.tok.win .star{display:grid;animation:pop .5s var(--ease)}
+.tok.win .coin{animation:pop .5s var(--ease)}
 @keyframes roll{20%{transform:translateY(-14px)}100%{transform:translate(160px,30px) rotate(420deg);opacity:0}}
-.goes{display:flex;gap:6px;margin-top:12px}
-.go{width:30px;height:30px;border-radius:8px;background:var(--g1);display:grid;place-items:center;border:1.5px dashed var(--g3)}
-.go svg{width:18px;height:18px}
-.go.x{background:var(--peach-h);border:1.5px solid var(--ink)}
-.go.s{background:var(--yellow);border:1.5px solid var(--ink)}
-.go.pop{animation:pop .4s var(--ease)}
 @keyframes pop{50%{transform:scale(1.25)}}
 .clues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .clue{position:relative;border-radius:16px;padding:14px 16px 14px 16px;background:var(--felt),var(--c)}
@@ -143,9 +145,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .clue b{display:block;font:800 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
 .clue p{margin:0;font-size:16px;line-height:1.35;font-weight:600}
 .clue.fact p{font-size:17px}
-.clue.wait{background:transparent;border:1.5px dashed var(--g3);padding:12px 16px}
+.clue.wait{display:block;width:100%;text-align:left;background:transparent;border:1.5px dashed var(--ink);padding:16px;transition:background .2s,transform .2s}
+.clue.wait:hover{background:var(--white);transform:translateY(-2px)}
 .clue.wait::after{display:none}
-.clue.wait p{font-size:14px;font-weight:500}
+.clue.wait p{font-size:15px;font-weight:600}
+.clue.old{padding:10px 14px}
+.clue.old b{margin-bottom:5px;font-size:10px}
+.clue.old p,.clue.fact.old p{font-size:14px;font-weight:600}
+.box[hidden],.btn[hidden],.help[hidden]{display:none}
+.help{margin:0;font-size:14px;font-weight:600}
 .clue.new{animation:deal .7s var(--ease) both}
 @keyframes deal{from{transform:translate(60px,-30px) rotate(8deg);opacity:0}to{transform:none;opacity:1}}
 .guess{display:flex;flex-direction:column;gap:10px}
@@ -182,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes rise{from{transform:translateY(30px);opacity:0}}
 .sheet.wide{width:min(760px,100%)}
 .close{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--white);display:grid;place-items:center;z-index:2}
-.big{font:900 clamp(48px,8vw,76px)/.95 var(--display);letter-spacing:-.055em;margin:0 0 14px}
+.big{font:900 clamp(44px,6.4vw,68px)/.95 var(--display);letter-spacing:-.055em;margin:0 0 14px;white-space:nowrap}
 .big i,.h i{display:inline-block;width:.18em;height:.18em;border-radius:50%;background:var(--red);margin-left:.03em}
 .h{font:900 34px/1 var(--display);letter-spacing:-.045em;margin:0 0 10px}
 .stand{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:0 0 18px;font-weight:500}
@@ -207,6 +215,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .facts{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
 .facts li{background:var(--felt),var(--c);border-radius:14px;padding:12px 14px;font-weight:600;line-height:1.35}
 .facts li small{display:block;font:800 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.sharebox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--g1);border-radius:16px;padding:12px;margin:6px 0 8px}
+.sharebox .share{margin:0;padding:4px 8px;background:none}
+.sharebox .row{flex-direction:column;align-items:stretch;margin-left:auto}
 .share{background:var(--g1);border-radius:14px;padding:12px 14px;font:600 15px/1.45 var(--sans);white-space:pre;margin:0 0 12px;user-select:all}
 .note{font-size:13px}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:14px}
@@ -227,7 +238,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .layout{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
   .stage{height:min(56vh,92vw,520px);min-height:320px}
   .clues{order:1}.guess{order:2}.panel>.box:first-child{order:3}.side{order:4}
-  .clue.wait~.clue.wait{display:none}
+
   .panel{overflow:visible}
   .top{flex-wrap:wrap}
   .ov,.ov.side{align-items:flex-end;padding:10px;justify-content:center}
@@ -269,18 +280,18 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="box">
       <p class="lab">Up for grabs</p>
       <div class="pot"><strong id="potNum">200</strong><div class="tokens" id="tokens"></div></div>
-      <div class="goes" id="goes" aria-label="Your four goes"></div>
     </div>
     <ol class="clues" id="clues"></ol>
-    <div class="box guess">
+    <div class="box guess" hidden>
       <div class="combo">
         <label class="sr" for="q">Search for a colleague on the board</label>
         <input id="q" type="text" autocomplete="off" placeholder="Or type a name" role="combobox" aria-expanded="false" aria-controls="opts">
         <ul id="opts" role="listbox" hidden></ul>
       </div>
-      <button class="btn" id="btnGuess" disabled>Choose a face</button>
+      <p class="help" id="guessHelp">Tap a face on the board, or type a name.</p>
+      <button class="btn" id="btnGuess" hidden>Guess</button>
     </div>
-    <div class="box side" id="side"></div>
+    <div class="box side" id="side" hidden></div>
   </aside>
 </main>
 <p class="demo">Demo data: everyone apart from the first puzzle's facts is made up.</p>
@@ -553,27 +564,31 @@ function saveProg() { S.prog = { no: P.no, step: G.step, guesses: G.guesses, out
 
 function renderPot(rollIdx) {
   const t = $("#tokens");
-  if (!t.children.length) t.innerHTML = SCORES.map((s, i) => { const c = ["yellow", "peach", "teal", "blue"][i], d = 52 - i * 7; return `<span class="tok" style="width:${d}px;height:${d}px;--c:var(--${c});--d:var(--${c}-s)">${s}</span>`; }).join("");
-  [...t.children].forEach((el, i) => { const gone = i < G.guesses.filter(g => g === "x").length && !(rollIdx === i); el.classList.toggle("gone", gone); if (rollIdx === i) { el.classList.add("roll"); setTimeout(() => { el.classList.remove("roll"); el.classList.add("gone"); }, 1000); } });
+  if (!t.children.length) t.innerHTML = SCORES.map((s, i) => { const c = ["yellow", "peach", "teal", "blue"][i], d = 52 - i * 7; return `<span class="tok" style="width:${d}px;height:${d}px;--c:var(--${c});--d:var(--${c}-s)"><span class="coin">${s}</span><span class="mk">${ICON_X}</span><span class="star">${ICON_S}</span></span>`; }).join("");
+  [...t.children].forEach((el, i) => { const g = G.guesses[i], coin = el.firstElementChild;
+    el.setAttribute("aria-label", g === "x" ? "Missed" : g === "s" ? "Correct" : `${SCORES[i]} points`);
+    el.classList.toggle("win", g === "s");
+    if (rollIdx === i) { coin.classList.add("roll"); setTimeout(() => { coin.classList.remove("roll"); el.classList.add("miss"); }, 1000); }
+    else el.classList.toggle("miss", g === "x"); });
   const won = G.guesses.includes("s");
   $("#potNum").textContent = G.done ? (won ? SCORES[G.guesses.length - 1] : 0) : SCORES[G.step];
   document.querySelector(".box .lab").textContent = G.done ? "You scored" : "Up for grabs";
 }
-function renderGoes(popIdx) {
-  $("#goes").innerHTML = [0, 1, 2, 3].map(i => { const g = G.guesses[i]; return `<span class="go${g ? " " + g : ""}${popIdx === i ? " pop" : ""}" aria-label="${g === "s" ? "Correct" : g === "x" ? "Missed" : "Unused"}">${g === "s" ? ICON_S : g === "x" ? ICON_X : ""}</span>`; }).join("");
-}
 function renderClues(newIdx) {
   const cols = ["yellow", "peach", "teal", "blue"];
-  const shown = G.started || G.done ? G.step : -1;
-  $("#clues").innerHTML = [0, 1, 2, 3].map(i => i <= shown
-    ? `<li class="clue${i < 2 ? " fact" : ""}${newIdx === i ? " new" : ""}" style="--c:var(--${cols[i]})"><b>Clue ${WORDS[i]}</b><p>${i < 2 ? "“" + esc(clueText(i)) + "”" : esc(clueText(i))}</p></li>`
-    : `<li class="clue wait"><b>Clue ${WORDS[i]}</b><p>${i === 0 ? "Press play to see your first clue." : i < 2 ? "Unlocks after a wrong guess." : "A nudge that sends some people home."}</p></li>`).join("");
+  if (!G.started && !G.done) { $("#clues").innerHTML = `<li><button class="clue wait" id="reveal1"><b>Clue one</b><p>Press play, or tap here to reveal clue one.</p></button></li>`; return; }
+  const order = Array.from({ length: G.step + 1 }, (_, i) => G.step - i); // newest first, older clues shrink
+  $("#clues").innerHTML = order.map(i => `<li class="clue${i < 2 ? " fact" : ""}${i < G.step ? " old" : ""}${newIdx === i ? " new" : ""}" style="--c:var(--${cols[i]})"><b>Clue ${WORDS[i]}</b><p>${i < 2 ? "\u201C" + esc(clueText(i)) + "\u201D" : esc(clueText(i))}</p></li>`).join("");
 }
 function renderSide() {
+  $("#side").hidden = !G.side.length;
   $("#side").innerHTML = `<p class="lab">Ruled out</p>` + (G.side.length ? G.side.map(g => `<div class="grp"><b>${esc(g.label)}</b><div class="chips">${g.ids.map(id => `<span class="chip"><span class="mini">${avatar(byId[id])}</span>${esc(first(byId[id]))}</span>`).join("")}</div></div>`).join("") : `<p>People you rule out will gather here, so you can see who's who.</p>`);
 }
 function addSide(label, ids) { if (!label) return; const g = G.side.find(x => x.label === label); if (g) g.ids.push(...ids); else G.side.push({ label, ids: ids.slice() }); renderSide(); }
-function updateGuess() { const b = $("#btnGuess"); b.disabled = !G.sel || G.done || G.busy; b.textContent = G.done ? "Played today" : G.sel ? `Guess ${first(byId[G.sel])}` : "Choose a face"; }
+function updateGuess() { const b = $("#btnGuess"); $(".guess").hidden = !G.started || G.done; b.hidden = !G.sel; b.disabled = G.busy; $("#guessHelp").hidden = !!G.sel; if (G.sel) b.textContent = `Guess ${first(byId[G.sel])}`; }
+function toast(t, ms = 3200) { const h = $("#hint"); h.textContent = t; h.hidden = false; clearTimeout(h._t); h._t = setTimeout(() => h.hidden = true, ms); }
+function stayText(i) { const a = i === 2 ? P.a3 : P.a4, v = val(P.ans, a);
+  return a === "team" ? `Only the ${v} team stays on the board.` : a === "office" ? `Only ${v} stays on the board.` : v === "over" ? "Only people here more than three years stay." : "Only people here less than three years stay."; }
 
 function walk(el) { if (RM) return; el.classList.add("walk"); clearTimeout(el._w); el._w = setTimeout(() => el.classList.remove("walk"), 880); }
 function walkOff(ids, label) {
@@ -598,15 +613,15 @@ function choose(id) {
 async function guess() {
   const id = G.sel; if (!id || G.done || G.busy) return;
   G.busy = true; nodes[id].classList.remove("sel"); G.sel = null; updateGuess();
-  if (id === P.ans.id) { G.guesses.push("s"); renderGoes(G.guesses.length - 1); await win(); return; }
-  G.guesses.push("x"); renderGoes(G.guesses.length - 1); renderPot(G.guesses.length - 1); sfx.thwap(); sfx.coin();
+  if (id === P.ans.id) { G.guesses.push("s"); renderPot(); await win(); return; }
+  G.guesses.push("x"); renderPot(G.guesses.length - 1); sfx.thwap(); sfx.coin();
   nodes[id].classList.add("shrug"); say(`Not ${first(byId[id])}.`);
   await wait(450); nodes[id].classList.remove("shrug"); walkOff([id], "Not them"); await wait(420); regroup(); await wait(600);
   if (G.step < 3) {
-    G.step++; renderClues(G.step); renderPot(); say(`Clue ${WORDS[G.step]}: ${clueText(G.step)}`);
+    G.step++; renderClues(G.step); renderPot(); say(`Clue ${WORDS[G.step]}: ${clueText(G.step)}`); toast(`Not ${first(byId[id])}. Clue ${WORDS[G.step]} is in.`);
     if (G.step >= 2) {
       const a = G.step === 2 ? P.a3 : P.a4, v = val(P.ans, a), go = alive().filter(x => val(byId[x], a) !== v);
-      if (go.length) { await wait(900); sfx.whoosh(); walkOff(go, sideLabel(G.step)); await wait(500); regroup(); await wait(700); }
+      if (go.length) { await wait(900); toast(stayText(G.step)); sfx.whoosh(); walkOff(go, sideLabel(G.step)); await wait(500); regroup(); await wait(700); }
     }
     G.busy = false; saveProg(); updateGuess();
   } else await lose();
@@ -642,14 +657,14 @@ function finish() {
 /* starting, restoring and replaying */
 function start() {
   closeSheet(); G.started = true; renderClues(0); say(`Clue one: ${clueText(0)}`);
-  $("#hint").hidden = false; setTimeout(() => $("#hint").hidden = true, 6000); saveProg(); updateGuess();
+  toast("Tap a face to choose it. Tap again to guess.", 6000); saveProg(); updateGuess();
 }
 function restore(prog, done) {
   G.step = prog.step; G.guesses = prog.guesses.slice(); G.out = prog.out.slice(); G.side = prog.side || []; G.started = true; G.done = !!done;
   for (const id of G.out) nodes[id].hidden = true;
   const ids = alive(); layout(ids); world.classList.add("still"); camera(ids.length > 12 ? null : ids, ids.length === 1 ? 2.5 : 2.1);
   requestAnimationFrame(() => requestAnimationFrame(() => world.classList.remove("still")));
-  renderClues(); renderGoes(); renderPot(); renderSide(); updateGuess();
+  renderClues(); renderPot(); renderSide(); updateGuess();
 }
 
 /* sheets */
@@ -667,7 +682,7 @@ ov.addEventListener("click", e => { if (e.target === ov && !sheetLocked) closeSh
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden && !sheetLocked) closeSheet(); });
 sheet.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b) return; const act = b.dataset.act;
   if (act === "close") closeSheet();
-  if (act === "play") { if (!S.me) whoAreYou(); else start(); }
+  if (act === "play") play();
   if (act === "resume") { closeSheet(); restore(S.prog); }
   if (act === "anyway") start();
   if (act === "me") { S.me = b.dataset.id; save(); start(); }
@@ -686,8 +701,8 @@ function showHome() {
   let body;
   if (played) body = `<h2 class="big" id="sheetTitle">${played.score} points<i></i></h2><p class="stand">You've played today's board. The next colleague arrives in ${nextIn()}.</p><div class="row"><button class="btn" data-act="reveal">See today's colleague</button><button class="btn ghost" data-act="album">Your album</button></div>${statsHTML()}`;
   else if (aboutMe) body = `<h2 class="big" id="sheetTitle">it's you<i></i></h2><p class="stand">Today's colleague is you. Keep a straight face while everyone else works it out.</p><div class="row"><button class="btn" data-act="anyway">Play anyway</button><button class="btn ghost" data-act="album">Your album</button></div><p class="note" style="margin-top:14px">"Play anyway" is here for the demo.</p>`;
-  else if (S.prog && S.prog.no === DAYNO) body = `<h2 class="big" id="sheetTitle">who knew<i></i></h2><p class="stand">You're part way through today's board, on clue ${WORDS[S.prog.step]}.</p><div class="row"><button class="btn" data-act="resume">Carry on</button></div>${statsHTML()}`;
-  else body = `<h2 class="big" id="sheetTitle">who knew<i></i></h2><p class="stand">One colleague is hiding on the board. You've got four clues and four goes to find them.</p>${stepsHTML}<div class="row"><button class="btn" data-act="play">Play No. ${DAYNO}</button></div>${Object.keys(S.results).length ? statsHTML() : ""}`;
+  else if (S.prog && S.prog.no === DAYNO) body = `<h2 class="big" id="sheetTitle">welcome back<i></i></h2><p class="stand">You're part way through today's board, on clue ${WORDS[S.prog.step]}.</p><div class="row"><button class="btn" data-act="resume">Carry on</button></div>${statsHTML()}`;
+  else body = `<h2 class="big" id="sheetTitle">who's hiding<i></i></h2><p class="stand">One colleague is hiding on the board. You've got four clues and four goes to find them.</p>${stepsHTML}<div class="row"><button class="btn" data-act="play">Play No. ${DAYNO}</button></div>${Object.keys(S.results).length ? statsHTML() : ""}`;
   openSheet(body, { side: true, locked: !played });
   if (innerWidth > 860) setOff(Math.min(260, stage.clientWidth * .26));
 }
@@ -698,7 +713,7 @@ function profileHTML(p, idxs, labels) {
   return `<div class="prof"><div class="pic">${avatar(p)}</div><div><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p><p>${esc(p.office)} office, here since ${new Date(p.start).getFullYear()}</p><span class="pill" style="--c:${pal(p)[0]}">${esc(p.team)}</span></div></div>
   <ul class="facts">${idxs.map((f, i) => `<li style="--c:${["var(--yellow-h)", "var(--peach-h)", "var(--teal-h)", "var(--blue-h)", "var(--violet-h)"][i % 5]}"><small>${labels ? labels[i] : "You learned"}</small>${esc(p.facts[f])}</li>`).join("")}</ul>`;
 }
-const teamsBtn = p => p.email ? `<a class="btn" href="https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(p.email)}" target="_blank" rel="noopener">Say hello on Teams</a>` : `<button class="btn" disabled title="Add a work email to switch this on">Say hello on Teams</button>`;
+const teamsBtn = p => p.email ? `<a class="btn" href="https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(p.email)}" target="_blank" rel="noopener">Say hello on Teams</a>` : "";
 const shareText = r => `Who Knew #${DAYNO}\nScore: ${r.score}\n${[0, 1, 2, 3].map(i => r.guesses[i] === "s" ? "⭐" : r.guesses[i] === "x" ? "❌" : "⬛").join("")}`;
 function showReveal() {
   const r = S.results[DAYNO]; if (!r) return; const p = byId[r.ans], won = r.score > 0;
@@ -706,10 +721,9 @@ function showReveal() {
   openSheet(`<h2 class="big" id="sheetTitle">${won ? `${r.score} points` : "who knew"}<i></i></h2>
   <p class="stand">${won ? `You spotted ${esc(first(p))} on clue ${WORDS[r.guesses.length - 1]}.` : `It was ${esc(first(p))} all along. Now you know.`}</p>
   ${profileHTML(p, idxs, labels)}
-  <div class="row" style="margin-bottom:16px">${teamsBtn(p)}<button class="btn ghost" data-act="album">Your album</button></div>
-  ${p.email ? "" : `<p class="note">"Say hello on Teams" switches on once work emails are added to the data.</p>`}
-  <p class="lab" style="margin-top:18px">Share your result</p><pre class="share" id="shareTxt">${esc(shareText(r))}</pre>
-  <div class="row"><button class="btn small ghost" data-act="copy">Copy result</button><span class="note" id="copyNote"></span></div>
+  ${p.email ? `<div class="row" style="margin-bottom:14px">${teamsBtn(p)}</div>` : `<p class="note">A "Say hello on Teams" button appears here once work emails are added.</p>`}
+  <div class="sharebox"><pre class="share" id="shareTxt">${esc(shareText(r))}</pre><div class="row"><button class="btn small" data-act="copy">Copy result</button><button class="btn small ghost" data-act="album">Your album</button></div></div>
+  <p class="note" id="copyNote" aria-live="polite"></p>
   <p class="note" style="margin-top:14px">The next colleague arrives in ${nextIn()}.${FORM_URL ? ` <a href="${esc(FORM_URL)}" target="_blank" rel="noopener">Add a fact about you</a>.` : ""}</p>`);
 }
 async function copyResult(b) {
@@ -754,7 +768,9 @@ if (new Date(DATE_T).getUTCMonth() === 11 && !RM) $("#snow").innerHTML = Array.f
 if (NOW.hour >= 17 || NOW.hour < 6) stage.classList.add("eve"); else if (NOW.hour < 10) stage.classList.add("morn");
 
 /* go */
-buildBoard(); layout(P.board); renderClues(); renderGoes(); renderPot(); renderSide(); updateGuess();
+buildBoard(); layout(P.board); renderClues(); renderPot(); renderSide(); updateGuess();
+const play = () => { if (!S.me) whoAreYou(); else start(); };
+$("#clues").addEventListener("click", e => { if (e.target.closest("#reveal1")) play(); });
 requestAnimationFrame(() => { camera(cam ? cam.ids : null, cam ? cam.maxZ : 2.1); requestAnimationFrame(() => requestAnimationFrame(() => world.classList.remove("still"))); });
 const played = S.results[DAYNO];
 if (played) { restore({ step: Math.min(3, played.guesses.length - 1), guesses: played.guesses, out: P.board.filter(id => id !== P.ans.id), side: [] }, true); camera([P.ans.id], 2.5); }
